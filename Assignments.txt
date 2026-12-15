@@ -1,0 +1,457 @@
+
+| Duration | DSA – Python | MERN – JavaScript |
+|---|---|---|
+| Days 1–15 | Arrays, Strings, Hashing | JavaScript Functions, Objects, DOM, ES6+ |
+| Days 16–30 | Two Pointers, Sliding Window, Binary Search | Advanced JavaScript, Promises, Async/Await, React Basics |
+| Days 31–45 | Linked Lists, Stack, Queue, Recursion | React Hooks, Routing, Context API |
+| Days 46–60 | Trees, BST, Heap | Node.js, Express.js, MongoDB |
+| Days 61–75 | Greedy, Graph Basics, DP Basics | Authentication, REST APIs, Full-Stack Integration |
+| Days 76–90 | DSA Revision, Interview Problems | Major Project, Deployment, Interview Preparation |
+
+
+
+Day 1 DSA
+1. Find the largest element in an array without using max().
+arr=[5,1,2,3,7,8,2]
+max=0
+for i in arr:
+    if i>max:
+        max=i
+print(max)
+
+2.LeetCode #1480 – Running Sum of 1D Array.
+class Solution:
+    def runningSum(self, nums: list[int]) -> list[int]:
+        for i in range(1,len(nums)):
+            nums[i]+=nums[i-1]
+        return nums
+
+3.LeetCode #1920 – Build Array from Permutation.
+class Solution:
+    def buildArray(self, nums: list[int]) -> list[int]:
+        return [nums[nums[i]] for i in range(len(nums))]
+
+4. LeetCode #217 – Contains Duplicate.
+class Solution:
+    def containsDuplicate(self, nums: list[int]) -> bool:
+         
+        a=set()
+        for i in nums:
+            if i in a:
+                return True
+            a.add(i)
+        return False     
+
+DAY 1 JavaScript
+//Question 1:- Write a function to check whether a number is even or odd.
+function checkEvenOdd(num) {
+    if (num % 2 === 0) {
+        return "Even";
+    } else {
+        return "Odd";
+    }
+}
+console.log(checkEvenOdd(5));
+
+//Question 2:- Find the largest of three numbers using a function.
+function findLargest(a, b, c) {
+    if (a >= b && a >= c) {
+        return a;
+    } else if (b >= a && b >= c) {
+        return b;
+    } else {
+        return c;
+    }
+}
+console.log(findLargest(5, 10, 3));
+
+//Question 3:- Create a arrow function to calculate the square of a number.
+const square = (num) => num * num;
+console.log(square(4));
+
+//Question 4:- Write a factorial number using a function.
+function factorial(n) {
+    if (n === 0 || n === 1) {
+        return 1;
+    } else {
+        return n * factorial(n - 1);
+    }
+}
+console.log(factorial(5));
+
+//Question 5:-Create a callback function to perform addition and subtraction of two numbers.
+function performOperation(a, b, operation) {
+    return operation(a, b);
+}
+console.log(performOperation(5, 3, (x, y) => x + y));
+console.log(performOperation(5, 3, (x, y) => x - y));
+
+
+
+DAY 2 DSA
+1. Print all elements from array
+arr=[2,3,4,1,5,6]
+print(arr)
+
+2. Find the sum of all array elements.
+sum=0
+arr=[2,3,4,1,5,6]
+for i in arr:
+  sum+=i
+print(sum)
+
+3. Insert an element at a given index.
+arr=[2,3,4,1,5,6]
+arr.insert(3,10)
+print(arr)
+
+4. Delete an element from an array.
+pos=4
+arr=[2,3,4,1,5,6]
+arr.remove(pos-1)
+print(arr)
+
+5. Implement Linear Search.
+
+target=10
+flag=False
+arr=[2,3,4,1,5,6]
+for i in arr:
+  if i==target:
+    flag=True
+if flag:
+  print("Found")
+else:
+  print("Not Found")
+
+Leetcode Day 2
+#1295 – Find Numbers with Even Number of Digits.
+class Solution:
+    def findNumbers(self, nums: list[int]) -> int:
+        count=0
+        for i in nums:
+            if len(str(i))%2==0:
+                count=count+1
+        return count
+        findNumbers()
+#1672 – Richest Customer Wealth.
+class Solution:
+    def maximumWealth(self, accounts: list[list[int]]) -> int:
+        max=0
+        for customer in accounts:
+            current=0
+            for balance in customer:
+                current = current+balance
+            if current> max:
+                max=current
+        return max
+
+
+DAY 2 JavaScript
+
+let student = {
+    name: "Akshay Jadhav",
+    age: 20,
+    course: "Computer Science",
+    city: "Pune",
+    marks: 85,
+    
+};
+
+// 1. Display all properties
+console.log("Student Properties:");
+console.log(student);
+// 2. Add an email property
+student.email = "demo@mail.com";
+console.log("After adding email property:");
+console.log(student);
+// 3. Update the student's age
+student.age=22;
+console.log("After updating age:");
+console.log(student);
+// 4. Delete the city property
+delete student.city;
+console.log("After deleting city property:");
+console.log(student);
+// 5. create a method that displays the student's introduction using this
+let newStudent = {
+    name: "John Doe",
+    age: 20,
+    course: "Computer Science",
+    city: "New York",
+    marks: 85,
+    // Method to display student's introduction
+    introduce: function() {
+        return `Hello, my name is ${this.name}. I am ${this.age} years old and I study ${this.course}.`;
+    }
+};
+console.log("Display of Information using THIS :-"+newStudent.introduce());
+// 6. Create an array containing three student object and display their names
+let allStudent =[
+    {name: "Akshay", age: 20,city: "Pune"},
+    {name: "Rahul", age: 21,city: "Mumbai"},
+    {name: "Pratiksha", age: 22, city:"narayangoan"}
+
+];
+allStudent.forEach(student=>{
+    console.log(student);
+});
+
+
+
+
+DAY 3 DSA
+1. Two sum
+class Solution:
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+        for i in range(len(nums)):
+            for j in range(i+1, len(nums)):
+                if nums[i]+nums[j]==target:
+                    return [i,j]
+
+2. Binary Search
+class Solution:
+    def search(self, nums: list[int], target: int) -> int:
+        low=0
+        high=len(nums)-1
+        while high>=low:
+            mid=low+(high-low)//2
+            if nums[mid]==target:
+                return mid
+            elif nums[mid]<target:
+                low=mid+1
+            else:
+                high=mid-1
+        return -1
+
+3. search insert position
+class Solution:
+    def searchInsert(self, nums: list[int], target: int) -> int:
+        low=0
+        high=len(nums)-1
+        while high>=low:
+            mid=low+(high-low)//2
+            if nums[mid]==target:
+                return mid
+            elif nums[mid]<target:
+                low=mid+1
+            else:
+                high=mid-1
+        return low
+
+
+Day 3 Javascript Assignments
+// Complete these exercises:
+// 1. Extract values from an array using destructuring.
+// 2. Extract properties from an object using destructuring.
+// 3. Combine two arrays using the spread operator.
+// 4. Create an updated copy of an object using spread.
+// 5. Write a function using rest parameters to calculate the sum of multiple numbers.
+// 6. Print a person's details using template literals.
+
+//1. Array destructuring
+let arr=[12,23,31];
+let[a,b,c]=arr;
+console.log(a);
+console.log(b);
+console.log(c);
+
+//2. Object Destructuring 
+
+let student={
+    name: "Akshay",
+    age: 21,
+    city:"Pune"
+};
+let {name,age,city}=student;
+console.log(name);
+console.log(age);
+console.log(city);
+
+//3. Combine Arrays using spread operator
+
+let arr2=[...arr,1,2,3,4];
+console.log(arr2);
+
+
+//4. Create an updated copy of an object using spread.
+let updatedStudent={
+    ...student,
+    education:"Engineering"
+};
+console.log(updatedStudent);
+
+//5. Write a function using rest parameters to calculate the sum of multiple numbers.
+function mul(...numbers){
+    total=1;
+    for(let num of numbers){
+        total*=num;
+    }
+    return total;
+}
+console.log(mul(2,4,3));
+
+
+//6. Print a person's details using template literals.
+let fname="Akshay";
+let lname="Jadhav";
+let occupation="Developer";
+console.log(`My Full name is ${fname} ${lname} and my Occupation is ${occupation}`);
+
+
+Day 4 DSA
+LeetCode #283 – Move Zeroes
+class Solution:
+    def moveZeroes(self, nums: list[int]) -> None:
+        """
+        Do not return anything, modify nums in-place instead.
+        """
+        left=0
+        for right in range(len(nums)):
+            if nums[right]!=0:
+                nums[left],nums[right]=nums[right],nums[left]
+                left+=1
+LeetCode #121 – Best Time to Buy and Sell Stock
+class Solution:
+    def maxProfit(self, prices: list[int]) -> int:
+        left=0
+        maxProfit=0
+        for right in range(1,len(prices)):
+            if prices[right]>prices[left]:
+                maxProfit=max(maxProfit,prices[right]-prices[left])
+            else:
+                left=right
+        return maxProfit
+Question:- Reverse an array using two pointer
+arr=[1,2,3,4,5]
+left=0
+right=len(arr)-1
+while right>left:
+  arr[left],arr[right]=arr[right],arr[left]
+  
+  left+=1
+  right-=1
+ 
+print(arr)
+
+Question 4:- FInd second largest from array
+arr = [12, 35, 1, 10, 36, 1]
+
+first = second = float()
+left, right = 0, len(arr) - 1
+
+while left <= right:
+    for val in (arr[left], arr[right]):
+        if val > first:
+            second, first = first, val
+        elif first > val > second:
+            second = val
+    left += 1
+    right -= 1
+
+print(second) 
+
+Question :- How to remove duplictes without creating new array
+arr = [1, 1, 2, 2, 3, 4, 4, 5]
+left=0
+for right in range(len(arr)):
+    if arr[left] != arr[right]:
+        left += 1
+        arr[left] = arr[right]
+k=left+1
+
+print(arr[:k])
+
+
+
+Day 4 Javascript
+// Use forEach() to print all numbers in an array.
+// Use map() to square every number in an array.
+// Use filter() to find even numbers.
+//  Given student objects, use filter() to find students with marks greater than 60.
+// Use map() to extract student names from the filtered array.
+
+// 1. Use forEach() to print all numbers in an array.
+let arr=[1,2,3,4,5];
+arr.forEach(function(num){
+    console.log(num);
+});
+
+// 2.Use map() to square every number in an array.
+let result=arr.map(num=>num*num);
+console.log(result);
+
+
+// 3.Use filter() to find even numbers.
+
+let even=arr.filter(num=>num%2==0);
+console.log(even);
+
+// 4. Given student objects, use filter() to find students with marks greater than 60.
+
+let student=[
+    {name:"Akshay",marks:65},
+    {name:"Rahul",marks:35},
+    {name:"Vijay", marks:68},
+    {name:"Pratiksa", marks:90}
+];
+let passedStudents=student.filter(student=>student.marks>60);
+console.log(passedStudents);
+
+// 5.Use map() to extract student names from the filtered array.
+
+let passedStudentsNames=passedStudents.map(student=>student.name);
+console.log(passedStudentsNames);
+
+
+
+Day 5 DSA:-
+Python: LeetCode #53 – Maximum Subarray
+class Solution:
+    def maxSubArray(self, nums: list[int]) -> int:
+        curr_sum=nums[0]
+        max_sum=nums[0]
+        for i in nums[1:]:
+            curr_sum=max(i,curr_sum+i)
+            max_sum=max(max_sum,curr_sum)
+        return max_sum
+
+121. Best Time to Buy and Sell Stock
+class Solution:
+    def maxProfit(self, prices: list[int]) -> int:
+        left=0
+        maxProfit=0
+        for right in range(1,len(prices)):
+            if prices[right]>prices[left]:
+                maxProfit=max(maxProfit,prices[right]-prices[left])
+            else:
+                left=right
+        return maxProfit
+
+Explain O(n) vs O^n 
+
+
+Day 5 Javascript
+
+//Question 1:- find the first even number
+const numbers = [3, 7, 9, 12, 15, 18];
+const result=numbers.find(num=>num%2==0);
+console.log(result);
+
+//Question 2:- Find the index of the first number greater than 50
+const numbers = [10, 20, 35, 60, 80];
+const result=numbers.findIndex(num=>num>50);
+console.log(result);
+Question 3:- Check whether at least one student passed
+const marks = [25, 35, 45, 70, 80];
+console.log(marks.some(num=>num>=40));
+//Question 4:- Check whether all numbers are positive
+const numbers = [10, 20, 30, 40];
+console.log(numbers.every(num=>num>0));
+
+//Question 5:-Calculate the total salary using reduce()
+const salaries = [15000, 20000, 25000, 30000];
+const total = salaries.reduce((sum, num) => {
+    return sum + num;
+}, 0);
+console.log(total);
